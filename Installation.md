@@ -6,9 +6,10 @@
 3. optional type encryptionstrings (your mailuser and password will be crypted)
 4. type your mail-username and mail-password in your personal settings
 ![Configuring your email account settings](https://github.com/hypery2k/owncloud/raw/master/images/roundcube_userSettings.png)
+The server-www folder structure should be /var/www/owncloud/ and /var/www/roundcube/
+Enter /roundcube/ in the app  preferences
 
-5. link your roundcube installation relative to owncloud (e.g. ``ln -s /var/www/roundcube /var/www/owncloud/mail``)
-If your using roundcube on another server you must the feature must redirect it via a proxy redirect, see http://stuf.ro/internal-redirect-to-external-url-in-apache/ You need to setup a proxy for this, because due to security reasons, see http://javascript.about.com/od/reference/a/frame3.htm 
+5. If your using roundcube on another server you must the feature must redirect it via a proxy redirect, see http://stuf.ro/internal-redirect-to-external-url-in-apache/ You need to setup a proxy for this, because due to security reasons, see http://javascript.about.com/od/reference/a/frame3.htm 
 http://blog.chromium.org/2008/12/security-in-depth-local-web-pages.html 
 https://groups.google.com/forum/#!msg/google-web-toolkit/MbVNus3h5QY/ftTgPdfM7r0J
 See [issue #33](https://github.com/hypery2k/owncloud/issues/33) for more details
