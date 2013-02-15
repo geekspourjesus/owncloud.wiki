@@ -1,6 +1,6 @@
 ## RoundCube
 1. Enable RoundCube Mail App: Apps > RoundCube Mail [3rd party] > Enable
-2. type your roundcubedir in the administrator-settings (e.g. /mail, relative to the owncloud installation)
+2. type your roundcubedir in the administrator-settings (e.g. /mail, relative to the webserver root directory)
 ![Configuring the roundcube installation path](https://github.com/hypery2k/owncloud/raw/master/images/roundcube_adminSettings.png)
 
 3. optional type encryptionstrings (your mailuser and password will be crypted)
