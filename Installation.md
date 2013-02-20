@@ -12,4 +12,5 @@ The server-www folder structure should be /var/www/owncloud/ (Owncloud-Installat
 http://blog.chromium.org/2008/12/security-in-depth-local-web-pages.html 
 https://groups.google.com/forum/#!msg/google-web-toolkit/MbVNus3h5QY/ftTgPdfM7r0J
 See [issue #33](https://github.com/hypery2k/owncloud/issues/33) for more details
-6. Enjoy it or send me your bug to https://github.com/hypery2k/owncloud
+6. Ensure, that you set $rcmail_config['ip_check'] = false; in roundcube
+7. Enjoy it or send me your bug to https://github.com/hypery2k/owncloud
