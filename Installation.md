@@ -14,3 +14,28 @@ https://groups.google.com/forum/#!msg/google-web-toolkit/MbVNus3h5QY/ftTgPdfM7r0
 See [issue #33](https://github.com/hypery2k/owncloud/issues/33) for more details
 6. Ensure, that you set $rcmail_config['ip_check'] = false; in roundcube
 7. Enjoy it or send me your bug to https://github.com/hypery2k/owncloud
+
+## Manual Database Configuration
+
+### MySQL
+``
+CREATE TABLE IF NOT EXISTS `oc_roundcube` (
+  `id` Bigint(20) NOT NULL AUTO_INCREMENT,
+  `oc_user` varchar(4096) NOT NULL DEFAULT ' ',
+  `mail_user` varchar(4096) NOT NULL DEFAULT ' ',
+  `mail_password` varchar(4096) NOT NULL DEFAULT ' ',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=4 ;
+``
+### Postgres
+TODO
+### SQLite
+``
+CREATE TABLE IF NOT EXISTS `oc_roundcube` (
+  `id` INTEGER NOT NULL AUTO_INCREMENT,
+  `oc_user` varchar(4096) NOT NULL DEFAULT ' ',
+  `mail_user` varchar(4096) NOT NULL DEFAULT ' ',
+  `mail_password` varchar(4096) NOT NULL DEFAULT ' ',
+  PRIMARY KEY (`id`)
+);
+``
