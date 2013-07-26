@@ -15,6 +15,86 @@ See [issue #33](https://github.com/hypery2k/owncloud/issues/33) for more details
 6. Ensure, that you set $rcmail_config['ip_check'] = false; in roundcube
 7. Enjoy it or send me your bug to https://github.com/hypery2k/owncloud
 
+## Webserver configuration 
+### Nginx
+``
+server {
+    listen 80;
+    server_name cloud.cdfr.net;
+    return 301 https://$server_name$request_uri;  # enforce https
+
+
+server {
+    listen 443 ssl;
+    server_name cloud.cdfr.net;
+
+    ssl_certificate /etc/ssl/_customs/cdfr.net.crt;
+    ssl_certificate_key /etc/ssl/_customs/cdfr.net.key;
+
+    # Path to the root of your installation
+    root /var/www/cloud.cdfr.net/owncloud;
+    index index.php;
+
+    client_max_body_size 10G; # set max upload size
+    fastcgi_buffers 64 4K;
+
+    location = /robots.txt {
+        allow all;
+        log_not_found off;
+        access_log off;
+    }
+
+    ##
+    # Roundcube
+    ##
+    location ~ ^/roundcube(/.+?\.php) {
+        root /var/www/cloud.cdfr.net;
+        fastcgi_index index.php;
+        fastcgi_param PATH_INFO $1;
+        include fastcgi_params;
+        fastcgi_pass unix:/var/run/php5-fpm.sock;
+    }
+    location ~ ^/roundcube {
+        root /var/www/cloud.cdfr.net;
+    }
+
+    ##
+    # Owncloud
+    ##
+    rewrite ^/caldav(.*)$ /remote.php/caldav$1 redirect;
+    rewrite ^/carddav(.*)$ /remote.php/carddav$1 redirect;
+    rewrite ^/webdav(.*)$ /remote.php/webdav$1 redirect;
+    error_page 403 = /core/templates/403.php;
+    error_page 404 = /core/templates/404.php;
+
+    location ~ ^/(data|config|\.ht|db_structure\.xml|README) {
+        deny all;
+    }
+
+    location / {
+        rewrite ^/.well-known/host-meta /public.php?service=host-meta last;
+        rewrite ^/.well-known/host-meta.json /public.php?service=host-meta-json last;
+        rewrite ^/.well-known/carddav /remote.php/carddav/ redirect;
+        rewrite ^/.well-known/caldav /remote.php/caldav/ redirect;
+        rewrite ^(/core/doc/[^\/]+/)$ $1/index.html;
+        try_files $uri $uri/ index.php;
+    }
+
+    location ~ ^(.+?\.php)(/.*)?$ {
+        try_files $1 =404;
+        include fastcgi_params;
+        fastcgi_param PATH_INFO $2;
+        fastcgi_param HTTPS on;
+        fastcgi_pass unix:/var/run/php5-fpm.sock;
+    }
+
+    location ~* ^.+\.(jpg|jpeg|gif|bmp|ico|png|css|js|swf)$ {
+        expires 30d;
+        access_log off;
+    }
+}
+``
+
 ## Manual Database Configuration
 
 ### MySQL
@@ -31,11 +111,10 @@ CREATE TABLE IF NOT EXISTS `oc_roundcube` (
 TODO
 ### SQLite
 ``
-CREATE TABLE IF NOT EXISTS `oc_roundcube` (
-  `id` INTEGER NOT NULL AUTO_INCREMENT,
-  `oc_user` varchar(4096) NOT NULL DEFAULT ' ',
-  `mail_user` varchar(4096) NOT NULL DEFAULT ' ',
-  `mail_password` varchar(4096) NOT NULL DEFAULT ' ',
-  PRIMARY KEY (`id`)
-);
+CREATE TABLE IF NOT EXISTS` oc_roundcube `(` id
+`INTEGER PRIMARY KEY AUTOINCREMENT,` oc_user
+`varchar (4096) NOT NULL DEFAULT '',` mail_user
+`varchar (4096) NOT NULL DEFAULT '',
+`mail_password` varchar (4096) NOT NULL DEFAULT'
+', PRIMARY KEY (`id`)); 
 ``
