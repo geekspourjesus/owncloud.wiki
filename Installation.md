@@ -108,7 +108,14 @@ CREATE TABLE IF NOT EXISTS `oc_roundcube` (
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=4 ;
 ``
 ### Postgres
-TODO
+``
+CREATE TABLE IF NOT EXISTS "oc_roundcube" ( 
+  "id" Integer PRIMARY KEY, 
+  "oc_user" varchar(4096) NOT NULL DEFAULT ' ',
+  "mail_user" varchar(4096) NOT NULL DEFAULT ' ', 
+  "mail_password" varchar(4096) NOT NULL DEFAULT ' ' ); 
+``
+
 ### SQLite
 ``
 CREATE TABLE IF NOT EXISTS` oc_roundcube `(` id
