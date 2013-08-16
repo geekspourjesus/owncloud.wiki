@@ -113,15 +113,16 @@ CREATE TABLE IF NOT EXISTS "oc_roundcube" (
   "id" Integer PRIMARY KEY, 
   "oc_user" varchar(4096) NOT NULL DEFAULT ' ',
   "mail_user" varchar(4096) NOT NULL DEFAULT ' ', 
-  "mail_password" varchar(4096) NOT NULL DEFAULT ' ' ); 
+  "mail_password" varchar(4096) NOT NULL DEFAULT ' ' 
+ ); 
 ``
 
 ### SQLite
 ``
-CREATE TABLE IF NOT EXISTS` oc_roundcube `(` id
-`INTEGER PRIMARY KEY AUTOINCREMENT,` oc_user
-`varchar (4096) NOT NULL DEFAULT '',` mail_user
-`varchar (4096) NOT NULL DEFAULT '',
-`mail_password` varchar (4096) NOT NULL DEFAULT'
-', PRIMARY KEY (`id`)); 
+CREATE TABLE IF NOT EXISTS` oc_roundcube `(` 
+	id `INTEGER PRIMARY KEY AUTOINCREMENT,
+	` oc_user `varchar (4096) NOT NULL DEFAULT '',
+	` mail_user `varchar (4096) NOT NULL DEFAULT '', 
+	`mail_password` varchar (4096) NOT NULL DEFAULT' 
+');
 ``
