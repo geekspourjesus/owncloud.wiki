@@ -20,7 +20,8 @@ See [issue #33](https://github.com/hypery2k/owncloud/issues/33) for more details
 
 ## Webserver configuration 
 ### Nginx
-``
+
+```
 server {
     listen 80;
     server_name cloud.cdfr.net;
@@ -96,36 +97,36 @@ server {
         access_log off;
     }
 }
-``
+```
 
 ## Manual Database Configuration
 
 ### MySQL
-``
-CREATE TABLE IF NOT EXISTS `oc_roundcube` (
+```
+CREATE TABLE IF NOT EXISTS `*OC_DB_PREFIX*roundcube` (
   `id` Bigint(20) NOT NULL AUTO_INCREMENT,
   `oc_user` varchar(4096) NOT NULL DEFAULT ' ',
   `mail_user` varchar(4096) NOT NULL DEFAULT ' ',
   `mail_password` varchar(4096) NOT NULL DEFAULT ' ',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=4 ;
-``
+```
 ### Postgres
-``
-CREATE TABLE IF NOT EXISTS "oc_roundcube" ( 
+```
+CREATE TABLE IF NOT EXISTS "*OC_DB_PREFIX*roundcube" ( 
   "id" Integer PRIMARY KEY, 
   "oc_user" varchar(4096) NOT NULL DEFAULT ' ',
   "mail_user" varchar(4096) NOT NULL DEFAULT ' ', 
   "mail_password" varchar(4096) NOT NULL DEFAULT ' ' 
  ); 
-``
+```
 
 ### SQLite
-``
-CREATE TABLE IF NOT EXISTS` oc_roundcube `(` 
-	id `INTEGER PRIMARY KEY AUTOINCREMENT,
-	` oc_user `varchar (4096) NOT NULL DEFAULT '',
-	` mail_user `varchar (4096) NOT NULL DEFAULT '', 
-	`mail_password` varchar (4096) NOT NULL DEFAULT' 
-');
-``
+```
+CREATE TABLE IF NOT EXISTS `*OC_DB_PREFIX*roundcube` (
+	`id `INTEGER PRIMARY KEY AUTOINCREMENT,
+	`oc_user` varchar (4096) NOT NULL DEFAULT '',
+	`mail_user` varchar (4096) NOT NULL DEFAULT '', 
+	`mail_password` varchar (4096) NOT NULL DEFAULT''
+);
+```
