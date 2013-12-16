@@ -124,7 +124,7 @@ CREATE TABLE IF NOT EXISTS "*OC_DB_PREFIX*roundcube" (
 ### SQLite
 ```
 CREATE TABLE IF NOT EXISTS `*OC_DB_PREFIX*roundcube` (
-	`id `INTEGER PRIMARY KEY AUTOINCREMENT,
+	`id` INTEGER PRIMARY KEY AUTOINCREMENT,
 	`oc_user` varchar (4096) NOT NULL DEFAULT '',
 	`mail_user` varchar (4096) NOT NULL DEFAULT '', 
 	`mail_password` varchar (4096) NOT NULL DEFAULT''
