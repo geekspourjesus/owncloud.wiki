@@ -1,4 +1,4 @@
-**NOTE:** Sucessully tested with roundcube 0.7, 0.8 and 0.9, for roundcube 1.0 support see [#202](https://github.com/hypery2k/owncloud/issues/202)
+**NOTE:** Sucessfully tested with roundcube 0.7, 0.8 and 0.9, for roundcube 1.0 support see [#202](https://github.com/hypery2k/owncloud/issues/202)
 
 ## RoundCube
 1. Enable RoundCube Mail App: Apps > RoundCube Mail [3rd party] > Enable
