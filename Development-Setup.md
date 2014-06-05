@@ -2,7 +2,7 @@ Currently only Linux and Mac are supported!
 # Tools Setup
 * Install Maven
 * Install Eclipse
-* Install [PTI](http://www.phpsrc.org) for Eclipse
+* Install [PTI](http://www.phpsrc.org/projects/pti/wiki/Installation) for Eclipse
 * Install MySQL and commandline tools
 * Install Apache 
 
