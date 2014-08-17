@@ -16,7 +16,15 @@ http://blog.chromium.org/2008/12/security-in-depth-local-web-pages.html
 https://groups.google.com/forum/#!msg/google-web-toolkit/MbVNus3h5QY/ftTgPdfM7r0J
 See [issue #33](https://github.com/hypery2k/owncloud/issues/33) for more details
 
-7. Ensure, that you set $rcmail_config['ip_check'] = false; in roundcube
+7. Ensure, that the following config for roundcube (main.inc.php):
+```
+$rcmail_config['ip_check'] = false;
+...
+// X-Frame-Options HTTP header value sent to prevent from Clickjacking.
+// Possible values: sameorigin|deny. Set to false in order to disable sending them
+$rcmail_config['x_frame_options'] = false;
+```
+
 
 8. Enjoy it or send me your bug to https://github.com/hypery2k/owncloud
 
