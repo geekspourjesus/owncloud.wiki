@@ -1,4 +1,4 @@
-**NOTE:** Sucessfully tested with roundcube 0.7, fully supported in 0.8 and 0.9 series, for roundcube 1.0  currently are not supported. See [#202](https://github.com/hypery2k/owncloud/issues/202) for status.
+**NOTE:** Sucessfully tested in 0.8,0.9 and 1.0 series, see [integration build for overall results](https://martinreinhardt-online.de/jenkins/job/OwnCloud_integration_tests/)
 The roundcube app needs a running RoundCube Mail and OwnCloud server!
 
 ## RoundCube
