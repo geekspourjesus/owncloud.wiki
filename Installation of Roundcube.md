@@ -1,24 +1,36 @@
-**NOTE:** Sucessfully tested in 0.8,0.9 and 1.0 series, see [integration build for overall results](https://martinreinhardt-online.de/jenkins/job/OwnCloud_integration_tests/)
-The roundcube app needs a running RoundCube Mail and OwnCloud server!
+The rouncube app enables a menu entry for visit email, a integration symtpom inside owncloud, throught automatic login (or customized, see below) of user credentials, one user login inside owncloud.
 
-## RoundCube
-1. Enable RoundCube Mail App: Apps > RoundCube Mail [3rd party] > Enable
-2. type your roundcubedir in the administrator-settings (e.g. /mail, relative to the webserver root directory)
+## RoundCube Requeriments
+
+* The bockmarks app must be enable if are using owncloud 6 or 7, for owncloud 5 must use older app versions
+* An roundcube instalation in same web server (for different server setup see avanced installation below)
+* An owncloud instalation in same web server (for different cluster cloud must install in each cluster)
+* Set the `xframe_restriction` to false due some issues usage of frames for mail rendering
+
+## Roundcube app installation
+
+### normal procedure setup
+1. Enable it the app store in `config.php` and go to apps menu. If app are now show in list so then download the app from app.owncloud.com or from releases, and uncompres it into "/apps" directory of u'r installation, and thens go to "Applications" in menu (loged in as admin user).
+2. So firts enable the app "`Bookmarks`", and refresh the screen, one verified "bookmarks" are enable and working, go to app menu and then enable the "`RoundCube Mail App`" ( Apps > RoundCube Mail [3rd party] > Enable )
+3. Now go to administration and in roundcube section type your roundcubedir in the administrator-settings (e.g. `/mail`, relative to the webserver root directory), by default `/roundcube` are used in default roundcube installations. Note that if u'r installation are from a non exposed dir, u must setup and alias for u'r web server root, so the app can see the the roundcubedir. This dir are the root path of the roundcube installation that users visit.
+For example if you're using https://domain.net/owncloud and roundcube mail are https://domain.net/mail so then, as picture show just enter mail here
 ![Configuring the roundcube installation path](https://github.com/hypery2k/owncloud/raw/master/src/site/images/roundcube_adminSettings.png)
-For example if you're using https://domain.net/owncloud and https://domain.net/mail, just enter mail here
 
-3. optional type encryptionstrings (your mailuser and password will be crypted)
-4. type your mail-username and mail-password in your personal settings
+4. Plugin has two mode of work, autologin and custo manual login, select dessired method, optional type encryptionstrings (your mailuser and password will be crypted)
+5. If u are using custom login, type your mail-username and mail-password in your personal settings
 ![Configuring your email account settings](https://github.com/hypery2k/owncloud/raw/master/src/site/images/roundcube_userSettings.png)
 
-5.The server-www folder structure should be /var/www/owncloud/ (Owncloud-Installation) and /var/www/mail/ (Roundcube Installation). So then you enter /mail/ in the app  preferences
+### Custom different server setup option
 
-6. If your using roundcube on another server you must the feature must redirect it via a proxy redirect, see http://stuf.ro/internal-redirect-to-external-url-in-apache/ You need to setup a proxy for this, because due to security reasons, see http://javascript.about.com/od/reference/a/frame3.htm 
+If your using roundcube on another server not same as the used for owncloud installation you must redirect roundcube url to the used roundcubedir in the owncloud web server via a proxy redirect, due roundcube must see the root rounducbe directory in same webserver.
+For apache see http://stuf.ro/internal-redirect-to-external-url-in-apache/ you need to setup a proxy for this, because due to security reasons, see http://javascript.about.com/od/reference/a/frame3.htm 
 http://blog.chromium.org/2008/12/security-in-depth-local-web-pages.html 
 https://groups.google.com/forum/#!msg/google-web-toolkit/MbVNus3h5QY/ftTgPdfM7r0J
-See [issue #33](https://github.com/hypery2k/owncloud/issues/33) for more details
+Here minimal instruction. See [issue #33](https://github.com/hypery2k/owncloud/issues/33) for more details
 
-7. Ensure, that the following config for roundcube (main.inc.php):
+6. follow the normal instalation and use a virtual (will be the proxy root dir) root directory ( was used `/mail/` in the previously example.
+7. configure a proxy in the webserver that takes as source the real web url of different roundcube in the other webserver.
+8. Ensure, that the following config for roundcube (main.inc.php):
 ```
 $rcmail_config['ip_check'] = false;
 ...
@@ -27,11 +39,22 @@ $rcmail_config['ip_check'] = false;
 $rcmail_config['x_frame_options'] = false;
 ```
 
+### Manual Removal, Updating tips
 
-8. Enjoy it or send me your bug to https://github.com/hypery2k/owncloud
+In some circunstances removal of app cn be do it, due some error when installing. If this happened follow that:
 
-## Webserver configuration 
-### Nginx
+* firts remove it from the apps-folder
+* then in owncloud and execute the following sql commands:
+```
+ DELETE FROM owncloud.oc_appconfig WHERE appid="roundcube"; 
+ DELETE FROM owncloud.oc_preferences WHERE appid="roundcube"; 
+ DROP TABLE owncloud.oc_roundcube;
+```
+After that you can simply reinstall the app
+
+## Some Configuration tips
+
+### Example of a proxy source for different rc in Nginx
 
 ```
 server {
@@ -111,9 +134,11 @@ server {
 }
 ```
 
-## Manual Database Configuration
+### Manual Database Configuration scripts
 
-### MySQL
+**NOTE** its not only create the tables, also must add the entry in the apps table.
+
+#### MySQL
 ```
 CREATE TABLE IF NOT EXISTS `*OC_DB_PREFIX*roundcube` (
   `id` Bigint(20) NOT NULL AUTO_INCREMENT,
@@ -123,7 +148,7 @@ CREATE TABLE IF NOT EXISTS `*OC_DB_PREFIX*roundcube` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB  DEFAULT CHARSET=utf8 AUTO_INCREMENT=4 ;
 ```
-### Postgres
+#### Postgres
 ```
 CREATE TABLE IF NOT EXISTS "*OC_DB_PREFIX*roundcube" ( 
   "id" Integer PRIMARY KEY, 
@@ -133,7 +158,7 @@ CREATE TABLE IF NOT EXISTS "*OC_DB_PREFIX*roundcube" (
  ); 
 ```
 
-### SQLite
+#### SQLite
 ```
 CREATE TABLE IF NOT EXISTS `*OC_DB_PREFIX*roundcube` (
 	`id` INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -142,9 +167,3 @@ CREATE TABLE IF NOT EXISTS `*OC_DB_PREFIX*roundcube` (
 	`mail_password` varchar (4096) NOT NULL DEFAULT''
 );
 ```
-
-
-## RevealJS
-
-
-## StorageCharts2
