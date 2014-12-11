@@ -22,3 +22,12 @@ For **Manual** Removal or Updating the appliation remove it from the apps-folder
  DROP TABLE owncloud.oc_storagecharts2_uconf;
 ```
 After that you can simply reinstall the app
+
+## USage
+
+Go to the menu entry and see tree graphics. 
+
+The first graph is a cake that represents what used regarding the total available only shows that used for the user, regarding the total space for all users.
+The second is increased activity compared use, and the third time is compared.
+
+You can modify the order by drag and drop from list filter.
