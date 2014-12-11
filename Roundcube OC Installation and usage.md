@@ -20,6 +20,8 @@ For example if you're using https://domain.net/owncloud and roundcube mail are h
 5. If u are using custom login, type your mail-username and mail-password in your personal settings
 ![Configuring your email account settings](https://github.com/hypery2k/owncloud/raw/master/src/site/images/roundcube_userSettings.png)
 
+**IMPORTANT**: you must logout and login from owncloud for take efect the autologin feature.
+
 ### Custom different server setup option
 
 If your using roundcube on another server not same as the used for owncloud installation you must redirect roundcube url to the used roundcubedir in the owncloud web server via a proxy redirect, due roundcube must see the root rounducbe directory in same webserver.
@@ -38,6 +40,7 @@ $rcmail_config['ip_check'] = false;
 // Possible values: sameorigin|deny. Set to false in order to disable sending them
 $rcmail_config['x_frame_options'] = false;
 ```
+**IMPORTANT**: you must logout and login from owncloud for take efect the autologin feature.
 
 ### Manual Removal, Updating tips
 
@@ -51,6 +54,14 @@ In some circunstances removal of app cn be do it, due some error when installing
  DROP TABLE owncloud.oc_roundcube;
 ```
 After that you can simply reinstall the app
+
+## Usage and some tips for issues
+
+You will see a menu entry named "Mail", visit.
+
+The top toolbar (that now in roundcube 1.0X are autohidden) can be disabled, in admin setting, also the main toolbar that display the tabs of diffrerents roundcube apps (such Contacts or Configuration). Both can be disabled in admin on the roundcube avanced config, then save the options.
+
+If some errors may happened, please enable debug loggin in administration in roundcube section, also enable the debug loggin in the owncloud configuration. _Before made a report issue, this information are required_
 
 ## Some Configuration tips
 
