@@ -1,0 +1,24 @@
+This app enables a menu entry to see usage statistics for storage usage. This are made in two ways: own usage of storage per user for normal users and all usage of all server (local disk only) for admin users.
+
+## StorageChats2 requeriments
+
+* none in special.
+
+## Installation
+
+### normal procedure setup
+1. Enable it the app store in `config.php` and go to apps menu. If app are now show in list so then download the app from app.owncloud.com or from releases, and uncompres it into "/apps" directory of u'r installation, and thens go to "Applications" in menu (loged in as admin user).
+2. Enable the "`StorageCharts2 App`" ( Apps > StorageCharts2 App [3rd party] > Enable )
+3. Now refresh the screen and a Charts entry in menu will appears.
+4. Plugin has two mode of work, for normal users only own usage statistics will be represent. For admin users all usage will be displayed with users differenciations. On large environment may occur issues.
+
+### some unninstall tips
+
+For **Manual** Removal or Updating the appliation remove it from the apps-folder in owncloud and execute the following sql commands:
+```
+ DELETE FROM owncloud.oc_appconfig WHERE appid="storagecharts2"; 
+ DELETE FROM owncloud.oc_preferences WHERE appid="storagecharts2"; 
+ DROP TABLE owncloud.oc_storagecharts2;
+ DROP TABLE owncloud.oc_storagecharts2_uconf;
+```
+After that you can simply reinstall the app
