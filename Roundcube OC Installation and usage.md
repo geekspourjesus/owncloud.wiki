@@ -6,6 +6,7 @@ The rouncube app enables a menu entry for visit email, a integration symtpom ins
 * An roundcube instalation in same web server (for different server setup see avanced installation below)
 * An owncloud instalation in same web server (for different cluster cloud must install in each cluster)
 * Set the `xframe_restriction` to false due some issues usage of frames for mail rendering
+* __Same user and password *for autologin feature*__, if username are differents use custom login
 
 ## Roundcube app installation
 
