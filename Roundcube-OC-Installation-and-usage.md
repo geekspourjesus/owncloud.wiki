@@ -2,11 +2,16 @@ The rouncube app enables a menu entry for visit email, a integration symtpom ins
 
 ## RoundCube Requeriments
 
-* The bockmarks app must be enable if are using owncloud 6 or 7, for owncloud 5 must use older app versions
 * An roundcube instalation in same web server (for different server setup see avanced installation below)
 * An owncloud instalation in same web server (for different cluster cloud must install in each cluster)
 * Set the `xframe_restriction` to false due some issues usage of frames for mail rendering
 * __Same user and password *for autologin feature*__, if username are differents use custom login
+* fopen needs to be active. ```allow_url_fopen``` is generally set to On. If it is not On, then you can try two things: 
+1. Create an ```.htaccess``` file and keep it in root folder ( sometimes it may need to place it one step back folder of the root) and paste this code there.
+```php_value allow_url_fopen On```
+2. Create a ```php.ini``` file (for update server php5.ini) and keep it in root folder (sometimes it may need to place it one step back folder of the root) and paste the following code there:
+```allow_url_fopen = On;```
+
 
 ## Roundcube app installation
 
