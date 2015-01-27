@@ -24,14 +24,19 @@ The rouncube app enables a menu entry for visit email, a integration symtpom ins
 3. Now go to administration and in roundcube section type your roundcubedir in the administrator-settings (e.g. `/mail`, relative to the webserver root directory), by default `/roundcube` are used in default roundcube installations. Note that if u'r installation are from a non exposed dir, u must setup and alias for u'r web server root, so the app can see the the roundcubedir. This dir are the root path of the roundcube installation that users visit.
 For example if you're using https://domain.net/owncloud and roundcube mail are https://domain.net/mail so then, as picture show just enter mail here
 ![Configuring the roundcube installation path](https://github.com/hypery2k/owncloud/raw/master/src/site/images/roundcube_adminSettings.png)
-
 4. Plugin has two mode of work, autologin and custo manual login, select dessired method, optional type encryptionstrings (your mailuser and password will be crypted)
 5. If u are using custom login, type your mail-username and mail-password in your personal settings
 ![Configuring your email account settings](https://github.com/hypery2k/owncloud/raw/master/src/site/images/roundcube_userSettings.png)
 
 **IMPORTANT**: you must logout and login from owncloud for take efect the autologin feature.
 
-### Custom different server setup option
+### Custom different server setup tips
+
+#### Subdomain troubles:
+
+You can put the full url to roundcube for step 3 in administration setup, event the `/mail/` can u put then `http://domain.net/mail/` and must work same, respect the default example above.
+
+#### Url reverse proxy setup:
 
 If your using roundcube on another server not same as the used for owncloud installation you must redirect roundcube url to the used roundcubedir in the owncloud web server via a proxy redirect, due roundcube must see the root rounducbe directory in same webserver.
 For apache see http://stuf.ro/internal-redirect-to-external-url-in-apache/ you need to setup a proxy for this, because due to security reasons, see http://javascript.about.com/od/reference/a/frame3.htm 
