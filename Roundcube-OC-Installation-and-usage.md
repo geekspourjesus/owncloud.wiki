@@ -33,11 +33,19 @@ If you're accessing owncloud via https://owncloud.domain.net and roundcube mail 
 
 ### Custom different server setup tips
 
-#### Subdomain troubles:
+#### Subdomain troubles
 
-You can put the full url to roundcube for step 3 in administration setup, event the `/mail/` can u put then `http://domain.net/mail/` and must work same, respect the default example above.
+If your setup is something like this:
 
-#### Url reverse proxy setup:
+* http://owncloud.server.com
+* http://rc.server.com
+
+You can put the full url to roundcube for step 3 in administration setup, `http://rc.server.com` into the server hostname:
+![Configuring your email account settings](https://github.com/hypery2k/owncloud/raw/master/src/site/images/roundcube_adminSettings_customRoundcubeServer.png)
+
+**IMPORTANT**:  Keep in mind that this only works if owncloud and roundcube are running on the same browser (Same-Origin Policy!)
+
+#### URL reverse proxy setup
 
 If your using roundcube on another server not same as the used for owncloud installation you must redirect roundcube url to the used roundcubedir in the owncloud web server via a proxy redirect, due roundcube must see the root rounducbe directory in same webserver.
 For apache see http://stuf.ro/internal-redirect-to-external-url-in-apache/ you need to setup a proxy for this, because due to security reasons, see http://javascript.about.com/od/reference/a/frame3.htm 
