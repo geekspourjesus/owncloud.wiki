@@ -38,9 +38,9 @@ If you're accessing owncloud via https://owncloud.domain.net and roundcube mail 
 If your setup is something like this:
 
 * http://owncloud.server.com
-* http://rc.server.com
+* http://roundcube.com/oc_testing/mysql/roundcube/
 
-You can put the full url to roundcube for step 3 in administration setup, `http://rc.server.com` into the server hostname:
+You can set the path to `/oc_testing/mysql/roundcube/` (step 2), `http://roundcube.com` (step 3) for the server hostname:
 ![Configuring your email account settings](https://github.com/hypery2k/owncloud/raw/master/src/site/images/roundcube_adminSettings_customRoundcubeServer.png)
 
 **IMPORTANT**:  Keep in mind that this only works if owncloud and roundcube are running on the same browser (Same-Origin Policy!)
