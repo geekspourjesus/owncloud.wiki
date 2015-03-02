@@ -1,6 +1,6 @@
 Currently the apps in this repo only have english and deusland translations made.
 
-If u plain to colaborate in translations there's two ways, by a colaborative community applicationa sich like tranfiex etc etc or by only upload the file translated by a pull request.
+If u plain to colaborate in translations there's two ways: by a colaborative community applications such like transfiex etc etc or by only upload the file translated throught a pull request.
 
 ## Simples way: using a template file and added to the pull request
 
