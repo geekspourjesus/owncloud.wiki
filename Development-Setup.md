@@ -1,39 +1,47 @@
-Currently only Linux and Mac are supported!
+Currently **only Linux and Mac** are supported!
+
 # Tools Setup
-* Install Maven
-* Install Eclipse
-* Install [PTI](http://www.phpsrc.org/projects/pti/wiki/Installation) for Eclipse
-* Install MySQL and commandline tools
-* Install Apache 
+* Install Java
+* Install NPM & tools
+  * [NodeJS Installation](https://nodejs.org)
+  * Grunt and Bower
+```
+sudo npm install -g grunt-cli
+sudo npm install -g bower
+```
+
+* Install [Docker] (https://docs.docker.com/installation)
+* Install [Maven 3.0.5](http://archive.apache.org/dist/maven/maven-3/3.0.5/binaries/)
+* Install [ZendStudio](http://www.zend.com/de/products/studio) 
 
 # Environment Setup
-* Setup MySQL schema 'oc_testing' with user 'oc_testing' and password as password
-* Apache root is /var/www
-* Checkout project
-* Change to dev folder and run setupDevEnv.sh:
+* Just clone the repo
+* Setup docker for [port forwarding and remote API] (http://kekz-box.de/wiki/index.php/Docker)
+* To run all unit tests execute
+```mvn clean test```
 
-```martins-mbp:owncloud mreinhardt$ ./environment/setupDevEnv.sh```
+* To run only javascript test go to one module and execute
 
-After a while you should see a sudo password prompt:
+```grunt test```
 
-```Setting up apache and db ....
-Using OwnCloud 6 and Roundcube 1.0 as default
-Password:```
+* For javascript unit test debugging execute:
 
-The output should be something like this:
+```karma start src/test/webapp/karma.conf.js```
+ 
+and point your browser to http://localhost:9080/
+
+# Docker Setup
+
+* For running the all tests within a docker container:
 ```
-  ==> Preparing OwnCloud DB
-  ==> Preparing MySQL DB
-Warning: Using a password on the command line interface can be insecure.
-  ==> Setting up MySQL DB
-  	owncloud:  
-Warning: Using a password on the command line interface can be insecure.
-Warning: Using a password on the command line interface can be insecure.
-  	roundcube:  
-Warning: Using a password on the command line interface can be insecure.
-  ==> Done with setup of test environment
- ============================================== 
+mvn30 clean verify -Denv.BUILD_NUMBER=42 -Doc_version=OC80 -Drc_version=RC11 -Ddb_type=mysql  -Dwebdriver.base.url=http://127.0.0.1:49080/owncloud/
+```
+You can use different Roundcube version (RC07,RC08,RC09,RC10,RC11) and OwnCloud Versions (OC60,OC70,OC80) as parameter. After passing them via the above maven command you're container exposed the OwnCloud Installation via http://127.0.0.1:49080/owncloud/ and Roundcube at http://127.0.0.1:49080/roundcube/.
 
-Setting up apache and db done.
-
-Martins-MacBook-Pro:owncloud mreinhardt$```
+The Logins are the following:
+* Roundcube:
+  * positive@roundcube.owncloud.org / 42
+  * positive2@roundcube.owncloud.org / 43
+* OwnCloud:
+  * positive@roundcube.owncloud.org / 42
+  * admin / password
