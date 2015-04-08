@@ -45,3 +45,6 @@ The Logins are the following:
 * OwnCloud:
   * positive@roundcube.owncloud.org / 42
   * admin / password
+
+There is also phpmyadmin available at http://127.0.0.1:49080/phpmyadmin/index
+  * oc_testing / password
