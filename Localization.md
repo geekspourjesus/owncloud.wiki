@@ -24,3 +24,8 @@ Go to the app `l10n` folder:
 ```
 owncloud/roundcube/src/main/php/l10n: ../../../../../scripts/l10n.pl roundcube read
 ```
+
+## Requeriments
+
+1) U must have perl environment instaled in your system.
+2) U must have PO module in the perl installation. (in debian by ex. run "apt-get install liblocale-po-perl"
