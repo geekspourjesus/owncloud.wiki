@@ -201,13 +201,3 @@ CREATE TABLE IF NOT EXISTS `*OC_DB_PREFIX*roundcube` (
 	`mail_password` varchar (4096) NOT NULL DEFAULT''
 );
 ```
-
-## Updating or removing manually and application
-
-For Updating and application remove it from the apps-folder in owncloud installation and execute the following sql commands:
-
-```
-DELETE FROM owncloud.oc_appconfig WHERE appid="roundcube";
-DELETE FROM owncloud.oc_preferences WHERE appid="roundcube";
-DROP TABLE owncloud.oc_roundcube;
-```
