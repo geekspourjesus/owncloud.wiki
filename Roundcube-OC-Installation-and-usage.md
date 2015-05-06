@@ -206,6 +206,8 @@ CREATE TABLE IF NOT EXISTS `*OC_DB_PREFIX*roundcube` (
 
 For Updating and application remove it from the apps-folder in owncloud installation and execute the following sql commands:
 
-1. ``DELETE FROM owncloud.oc_appconfig WHERE appid="<nameapp>";``
-2. ``DELETE FROM owncloud.oc_preferences WHERE appid="<nameapp>";``
-3. ``DROP TABLE owncloud.oc_<nameapp>;``
+```
+DELETE FROM owncloud.oc_appconfig WHERE appid="roundcube";
+DELETE FROM owncloud.oc_preferences WHERE appid="roundcube";
+DROP TABLE owncloud.oc_roundcube;
+```
